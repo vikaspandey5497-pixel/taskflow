@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TaskFlow</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="app-header">
+    <h1>TaskFlow</h1>
+  </header>
+
+  <main>
+    <form id="add-task-form" class="add-task-form">
+      <div class="form-row">
+        <label for="title-input">Title</label>
+        <input type="text" id="title-input" name="title" placeholder="Task title" />
+        <span id="title-error" class="error-message" hidden></span>
+      </div>
+
+      <div class="form-row">
+        <label for="due-date-input">Due date</label>
+        <input type="text" id="due-date-input" name="due_date" placeholder="e.g. next friday" />
+      </div>
+
+      <div class="form-row">
+        <label for="priority-input">Priority</label>
+        <select id="priority-input" name="priority">
+          <option value="low">Low</option>
+          <option value="medium" selected>Medium</option>
+          <option value="high">High</option>
+        </select>
+      </div>
+
+      <div class="form-row">
+        <label for="project-id-input">Project ID</label>
+        <input type="number" id="project-id-input" name="project_id" value="1" min="1" />
+      </div>
+
+      <button type="submit">Add Task</button>
+    </form>
+
+    <section id="task-list-container" class="task-list-container">
+      <h2>Tasks</h2>
+      <div id="task-list"></div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
