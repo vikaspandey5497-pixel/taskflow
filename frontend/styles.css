@@ -1,0 +1,117 @@
+:root {
+  --primary: #2f6f4f;
+  --border: #d8d8d8;
+  --error: #b3261e;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, sans-serif;
+  background: #fafafa;
+  color: #222;
+}
+
+/* Sticky header — Task 12 (position: sticky on a persistent UI element) */
+.app-header {
+  position: sticky;
+  top: 0;
+  background: var(--primary);
+  color: white;
+  padding: 1rem 1.5rem;
+  z-index: 10;
+}
+
+main {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 1.5rem;
+}
+
+.add-task-form {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 1rem;
+  margin-bottom: 1.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: flex-end;
+}
+
+.form-row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.form-row label {
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.form-row input,
+.form-row select {
+  padding: 0.5rem;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+}
+
+.error-message {
+  color: var(--error);
+  font-size: 0.8rem;
+}
+
+button {
+  background: var(--primary);
+  color: white;
+  border: none;
+  padding: 0.6rem 1rem;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+/* Task-list container — deliberate box model: padding, border, margin */
+.task-list-container {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 1rem;
+  margin: 0.5rem;
+}
+
+.task-item {
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 0.75rem;
+  margin: 0.5rem 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.task-item .task-actions button {
+  margin-left: 0.5rem;
+  background: #666;
+}
+
+/* Breakpoint 1 — stack the form vertically */
+@media (max-width: 768px) {
+  .add-task-form {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+
+/* Breakpoint 2 — stack each task item's content and actions */
+@media (max-width: 480px) {
+  .task-item {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+}
