@@ -1,7 +1,7 @@
-// TaskFlow dashboard — talks to the real backend at API_BASE.
+// TaskFlow dashboard — unified command API integration
+// Uses api-commands.js for all backend communication
 // Two-process local run: backend on :8000, this page served from :5500.
 
-const API_BASE = "http://127.0.0.1:8000";
 const STORAGE_KEY = "taskflow_tasks_cache";
 
 const form = document.getElementById("add-task-form");
@@ -75,12 +75,10 @@ function clearTitleError() {
   titleError.hidden = true;
 }
 
-// ---------------- backend wiring ----------------
+// ---------------- backend wiring (unified command API) ----------------
 async function fetchTasks() {
   try {
-    const res = await fetch(`${API_BASE}/tasks`);
-    const data = await res.json();
-    tasks = data;
+    tasks = await commands.tasks.list();
     saveCache(tasks);
     renderTasks(tasks);
   } catch (err) {
@@ -98,22 +96,13 @@ async function handleAdd(event) {
   }
   clearTitleError();
 
-  const payload = {
-    title,
-    due_date: dueDateInput.value.trim() || null,
-    priority: priorityInput.value,
-    project_id: Number(projectIdInput.value),
-    status: "pending",
-  };
-
   try {
-    const res = await fetch(`${API_BASE}/tasks`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(payload),
-    });
-    if (!res.ok) throw new Error(`Server responded ${res.status}`);
-    const created = await res.json();
+    const created = await commands.tasks.create(
+      title,
+      Number(projectIdInput.value),
+      dueDateInput.value.trim() || null,
+      priorityInput.value
+    );
     tasks.push(created);
     saveCache(tasks);
     renderTasks(tasks);
@@ -130,13 +119,7 @@ async function handleEdit(task) {
   if (!trimmed) return;
 
   try {
-    const res = await fetch(`${API_BASE}/tasks/${task.id}`, {
-      method: "PUT",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ title: trimmed }),
-    });
-    if (!res.ok) throw new Error(`Server responded ${res.status}`);
-    const updated = await res.json();
+    const updated = await commands.tasks.update(task.id, { title: trimmed });
     tasks = tasks.map((t) => (t.id === updated.id ? updated : t));
     saveCache(tasks);
     renderTasks(tasks);
@@ -147,8 +130,7 @@ async function handleEdit(task) {
 
 async function handleDelete(taskId) {
   try {
-    const res = await fetch(`${API_BASE}/tasks/${taskId}`, { method: "DELETE" });
-    if (!res.ok) throw new Error(`Server responded ${res.status}`);
+    await commands.tasks.delete(taskId);
     tasks = tasks.filter((t) => t.id !== taskId);
     saveCache(tasks);
     renderTasks(tasks);
