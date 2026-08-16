@@ -130,7 +130,15 @@ def _real_llm_parse(messages, api_key) -> Dict[str, Optional[str]]:
     grading; only reached when USE_REAL_LLM=true and an API key is set.
     """
     import json
-    import anthropic  # imported lazily so it's never required at all otherwise
+    import importlib
+
+    # Import `anthropic` dynamically so the package is optional. If it's
+    # missing, raise a RuntimeError which the caller will catch and fall
+    # back to the deterministic mock parser.
+    try:
+        anthropic = importlib.import_module("anthropic")
+    except ImportError as exc:
+        raise RuntimeError("anthropic package not available") from exc
 
     client = anthropic.Anthropic(api_key=api_key)
     response = client.messages.create(
